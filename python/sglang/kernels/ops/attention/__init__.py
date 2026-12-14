@@ -39,6 +39,7 @@ _TRITON_KERNELS = [
     ("dsa.kpool_metadata.decode", "fused_dsa_decode_metadata_kpool"),
     ("dsa.kpool_metadata.verify", "fused_dsa_target_verify_metadata_kpool"),
     ("dsa.kpool_metadata.draft_extend", "fused_dsa_draft_extend_metadata_kpool"),
+    ("dsa.trivial_topk", "trivial_topk_transform"),
     ("rocm_mla_decode_rope", "decode_attention_fwd_grouped_rope"),
     ("verify_splitkv", "verify_splitkv_fwd"),
     ("unified_attention_3d_mtp", "unified_attention_3d_mtp_func"),
@@ -424,14 +425,6 @@ register_kernel(
             CapabilityRequirement.cuda(min_sm=sm, max_sm=sm)
             for sm in ((10, 0), (10, 3))
         ),
-    )
-)
-register_kernel(
-    KernelSpec(
-        op="attention.fast_topk",
-        backend=KernelBackend.JIT,
-        target="sglang.kernels.ops.attention.fast_topk:fast_topk",
-        capabilities=CUDA_ONLY,
     )
 )
 register_kernel(
