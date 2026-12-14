@@ -65,6 +65,7 @@ def _projector_model(projector_type="domino"):
     model.config = SimpleNamespace(hidden_size=8)
     model.layers = nn.ModuleList()
     model.corrector = None
+    model.use_hc = False
     if projector_type == "domino":
         model.prefix_gru = nn.GRU(8, 4, batch_first=True, bias=False)
         model.embed_proj = nn.Sequential(

@@ -22,6 +22,7 @@ class TestDFlashHeadWeights(CustomTestCase):
         nn.Module.__init__(model)
         model.projector_type = None
         model.corrector = None
+        model.use_hc = False
         model.layers = nn.ModuleList()
         model.own_lm_head = nn.Linear(8, 16, bias=False)
         model._own_lm_head_loaded = False
